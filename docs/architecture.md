@@ -1006,17 +1006,20 @@ On 2026-11-30 the public issue trackers show this response to the 42 issues that
 
 All 18 Soneso fixes are in a release: stellar-php-sdk 1.19.0, stellar_flutter_sdk 3.13.0 and
 kmp-stellar-sdk 1.19.0, which are now the current versions of the corpus run. At these releases
-the corpus confirms 14 of the 18 fixes: every entry of those findings passes. Four issues are
-closed, but entries of their findings still fail:
+the corpus confirms every fix. For 14 of the 18 findings every entry passes. The other four
+keep failing entries that come from nesting limits the maintainers keep on purpose:
 
 - [stellar_flutter_sdk#291](https://github.com/Soneso/stellar_flutter_sdk/issues/291),
   [stellar-php-sdk#239](https://github.com/Soneso/stellar-php-sdk/issues/239) and
   [kmp-stellar-sdk#168](https://github.com/Soneso/kmp-stellar-sdk/issues/168): the decoders now
-  refuse arrays, strings and opaques past their maximum, but still accept nesting deeper than
-  stellar-core's limit (4 entries each).
-- [kmp-stellar-sdk#169](https://github.com/Soneso/kmp-stellar-sdk/issues/169): the same 14 entries
-  fail. 1.18.0 wrote XDR-JSON for deep values that it then refused to read; 1.19.0 refuses to read
-  XDR-JSON nested past 128 containers, which includes values the network accepts and 1.18.0 read.
+  refuse arrays, strings and opaques past their maximum and nonzero padding. Their decode depth
+  counts recursive type decodes, not every nested type as stellar-core does, so 4 entries nested
+  past core's limit still decode. The stellar-php-sdk maintainers keep that limit on purpose,
+  and the other two SDKs count depth the same way.
+- [kmp-stellar-sdk#169](https://github.com/Soneso/kmp-stellar-sdk/issues/169): 1.19.0 no longer
+  writes XDR-JSON it cannot read back; writing now stops at the reader's limit of 128 nesting
+  levels. That limit, kept on purpose, is below what the network accepts, so 14 entries still
+  have no XDR-JSON in this SDK.
 
 `upstream-drift.yml` runs the corpus on each new release and lists the findings whose entries
 then pass (section 18.2).

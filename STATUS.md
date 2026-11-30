@@ -18,10 +18,10 @@ A dated public log of what has landed in shapekit. Newest entry first.
   kmp-stellar-sdk 1.19.0 and soroban-sdk 30.0.0 (`conformance/versions.toml`, 32 versions of
   11 SDKs). The previous versions stay in the matrix. Failing entries at the current version:
   dart 47 to 9, php 137 to 10, kmp 80 to 23, soroban-sdk 0 to 0.
-- At these releases the corpus confirms 14 of the 18 Soneso fixes. stellar_flutter_sdk#291,
-  stellar-php-sdk#239 and kmp-stellar-sdk#168 are partly fixed: lengths and padding are checked,
-  nesting deeper than stellar-core's limit is still accepted. kmp-stellar-sdk#169 still fails on
-  the same 14 entries: 1.19.0 refuses XDR-JSON nested past 128 containers when it reads it
+- At these releases the corpus confirms all 18 Soneso fixes. Four findings keep failing entries
+  that come from nesting limits the maintainers keep on purpose: the decode depth of
+  stellar_flutter_sdk, stellar-php-sdk and kmp-stellar-sdk (#291, #239, #168), and the
+  128-level XDR-JSON limit of kmp-stellar-sdk, which 1.19.0 now also applies when writing (#169)
   ([docs/architecture.md, section 13.1](docs/architecture.md#131-upstream-response)).
 - The PHP testee writes its answers with the depth it reads requests with. With PHP's default
   of 512, the deep XDR-JSON that stellar-php-sdk 1.19.0 now produces had no JSON form in the
