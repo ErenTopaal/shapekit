@@ -691,7 +691,7 @@ schema = 1
 package = "soneso/stellar-php-sdk"
 current = "1.19.0"            # StellarSDK::VERSION_NR in the checkout
 issues_repo = "Soneso/stellar-php-sdk"
-timeout_ms = 10000
+timeout_ms = 15000
 memory = { resource = "as", mib = 4096 }
 
 [[sdk.php.versions]]
