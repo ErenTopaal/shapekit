@@ -2,7 +2,7 @@
 
 A dated public log of what has landed in shapekit. Newest entry first.
 
-## 2026-11-30: upstream response
+## 2026-11-30: upstream response, new Soneso and soroban-sdk releases
 
 - Upstream response to the 42 issues that shapekit filed, on 2026-11-30
   ([docs/architecture.md, section 13.1](docs/architecture.md#131-upstream-response)):
@@ -14,7 +14,19 @@ A dated public log of what has landed in shapekit. Newest entry first.
   [#813](https://github.com/stellar/wallet-backend/issues/813) and
   [#819](https://github.com/stellar/wallet-backend/issues/819) and keeps the current behavior.
   The dotnet-stellar-sdk maintainers will investigate #274 to #278.
-- The corpus runs the three new Soneso releases in `upstream-drift.yml`.
+- The current versions move to stellar_flutter_sdk 3.13.0, stellar-php-sdk 1.19.0,
+  kmp-stellar-sdk 1.19.0 and soroban-sdk 30.0.0 (`conformance/versions.toml`, 32 versions of
+  11 SDKs). The previous versions stay in the matrix. Failing entries at the current version:
+  dart 47 to 9, php 137 to 10, kmp 80 to 23, soroban-sdk 0 to 0.
+- At these releases the corpus confirms 14 of the 18 Soneso fixes. stellar_flutter_sdk#291,
+  stellar-php-sdk#239 and kmp-stellar-sdk#168 are partly fixed: lengths and padding are checked,
+  nesting deeper than stellar-core's limit is still accepted. kmp-stellar-sdk#169 still fails on
+  the same 14 entries: 1.19.0 refuses XDR-JSON nested past 128 containers when it reads it
+  ([docs/architecture.md, section 13.1](docs/architecture.md#131-upstream-response)).
+- The PHP testee writes its answers with the depth it reads requests with. With PHP's default
+  of 512, the deep XDR-JSON that stellar-php-sdk 1.19.0 now produces had no JSON form in the
+  testee's answer.
+- The kmp testee's type table (`testees/kmp/gentypes.py`) covers 1.19.0.
 
 ## 2026-11-20: technical architecture on the docs site
 

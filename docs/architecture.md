@@ -558,7 +558,7 @@ another way, also fails the run. So the file always equals the run. The runner w
 
 ### 6.4 The 11 SDKs
 
-`conformance/versions.toml` holds 28 versions of 11 SDKs. `shapekit conformance sync-versions`
+`conformance/versions.toml` holds 32 versions of 11 SDKs. `shapekit conformance sync-versions`
 writes it from the package registries. For each release line it takes the newest stable release
 whose XDR knows protocol 29 or later. It reads the `max_protocol` of each version from the
 stellar-xdr commit that generated the SDK's XDR code.
@@ -568,13 +568,13 @@ stellar-xdr commit that generated the SDK's XDR code.
 | `rust` | `stellar-xdr` (crate) | 28.0.0 to 30.0.0 | 30.0.0 | Rust | 15 |
 | `go` | `github.com/stellar/go-stellar-sdk` | v0.7.1 to v0.9.0 | v0.9.0 | Go | 6 |
 | `js` | `@stellar/stellar-sdk` | 16.3.0 to 17.4.0 | 17.4.0 | TypeScript | 4 |
-| `soroban` | `soroban-sdk` | 28.0.0, 29.0.1 | 29.0.1 | Rust, through the Soroban host | 0 |
+| `soroban` | `soroban-sdk` | 28.0.0 to 30.0.0 | 30.0.0 | Rust, through the Soroban host | 0 |
 | `python` | `stellar-sdk` (py-stellar-base) | 16.1.1, 17.0.1 | 17.0.1 | Python | 862 |
 | `java` | `network.lightsail:stellar-sdk` | 5.0.0, 6.0.0 | 6.0.0 | Java | 841 |
-| `dart` | `stellar_flutter_sdk` | 3.12.0 | 3.12.0 | Dart | 47 |
-| `php` | `soneso/stellar-php-sdk` | 1.18.0 | 1.18.0 | PHP | 137 |
+| `dart` | `stellar_flutter_sdk` | 3.12.0, 3.13.0 | 3.13.0 | Dart | 9 |
+| `php` | `soneso/stellar-php-sdk` | 1.18.0, 1.19.0 | 1.19.0 | PHP | 10 |
 | `dotnet` | `stellar-dotnet-sdk` | 16.0.0, 17.0.0 | 17.0.0 | C# | 90 |
-| `kmp` | `com.soneso.stellar:stellar-sdk-jvm` | 1.18.0 | 1.18.0 | Kotlin (JVM target) | 80 |
+| `kmp` | `com.soneso.stellar:stellar-sdk-jvm` | 1.18.0, 1.19.0 | 1.19.0 | Kotlin (JVM target) | 23 |
 | `stellar-cli` | `stellar-cli` | 28.1.0, 30.0.1 | 30.0.1 | Rust wrapper of the release binary | 132 |
 
 The last column counts the distinct entries that the SDK's known-failures file lists for the
@@ -1005,8 +1005,21 @@ On 2026-11-30 the public issue trackers show this response to the 42 issues that
   The other 12 issues have no response yet.
 
 All 18 Soneso fixes are in a release: stellar-php-sdk 1.19.0, stellar_flutter_sdk 3.13.0 and
-kmp-stellar-sdk 1.19.0. `upstream-drift.yml` runs the corpus on each new release and lists the
-findings whose entries then pass (section 18.2).
+kmp-stellar-sdk 1.19.0, which are now the current versions of the corpus run. At these releases
+the corpus confirms 14 of the 18 fixes: every entry of those findings passes. Four issues are
+closed, but entries of their findings still fail:
+
+- [stellar_flutter_sdk#291](https://github.com/Soneso/stellar_flutter_sdk/issues/291),
+  [stellar-php-sdk#239](https://github.com/Soneso/stellar-php-sdk/issues/239) and
+  [kmp-stellar-sdk#168](https://github.com/Soneso/kmp-stellar-sdk/issues/168): the decoders now
+  refuse arrays, strings and opaques past their maximum, but still accept nesting deeper than
+  stellar-core's limit (4 entries each).
+- [kmp-stellar-sdk#169](https://github.com/Soneso/kmp-stellar-sdk/issues/169): the same 14 entries
+  fail. 1.18.0 wrote XDR-JSON for deep values that it then refused to read; 1.19.0 refuses to read
+  XDR-JSON nested past 128 containers, which includes values the network accepts and 1.18.0 read.
+
+`upstream-drift.yml` runs the corpus on each new release and lists the findings whose entries
+then pass (section 18.2).
 
 ## 14. CI and automation
 

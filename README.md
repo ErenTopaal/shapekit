@@ -317,7 +317,7 @@ cargo test --workspace
 go vet ./... && go test ./... && golangci-lint run ./...
 
 # the soroban-sdk testee, outside the workspace, at its current version
-m=testees/soroban/versions/29.0.1/Cargo.toml t=target/testees/soroban/29.0.1
+m=testees/soroban/versions/30.0.0/Cargo.toml t=target/testees/soroban/30.0.0
 cargo clippy --locked --all-targets --manifest-path $m --target-dir $t -- -D warnings
 cargo test --locked --manifest-path $m --target-dir $t
 

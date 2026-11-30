@@ -61,7 +61,7 @@ final class Ops
     ];
 
     // requests carry sdk json (encode_json) nested as deep as the xdr allows
-    private const JSON_DEPTH = 1 << 20;
+    public const JSON_DEPTH = 1 << 20;
 
     /** The id of the request being answered, for the fatal error handler of bin/testee.php. */
     public static ?string $inFlight = null;

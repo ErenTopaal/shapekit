@@ -489,21 +489,21 @@ schema = 1
 
 [sdk.kmp]
 package = "com.soneso.stellar:stellar-sdk-jvm"
-current = "1.18.0"            # the version in the checkout's gradle.properties
+current = "1.19.0"            # the version in the checkout's gradle.properties
 issues_repo = "Soneso/kmp-stellar-sdk"
 timeout_ms = 15000
 memory = { resource = "data", mib = 4096 }
 
 [[sdk.kmp.versions]]
-version = "1.18.0"
+version = "1.19.0"
 build = [
   { argv = ["./gradlew", "--no-daemon", "--quiet", ":stellar-sdk:jvmJar", ":stellar-sdk:generatePomFileForJvmPublication"], dir = "../sdk" },
   { argv = ["rm", "-rf", "target/testees/kmp/dev"] },
   { argv = ["mkdir", "-p", "target/testees/kmp/dev/src/main"] },
   { argv = ["cp", "-R", "testees/kmp/src/main/kotlin", "target/testees/kmp/dev/src/main/kotlin"] },
   { argv = ["cp", "../sdk/ci/shapekit/pom.xml", "target/testees/kmp/dev/pom.xml"] },
-  { argv = ["python3", "-I", "gentypes.py", "--version", "1.18.0", "--jar", "../../../sdk/stellar-sdk/build/libs/stellar-sdk-jvm-1.18.0.jar", "--out", "../../target/testees/kmp/dev/src/main/kotlin/org/shapekit/testee/TypesGen.kt"], dir = "testees/kmp" },
-  { argv = ["mvn", "-B", "-q", "-Dmaven.repo.local=target/testees/kmp/m2", "install:install-file", "-Dfile=../sdk/stellar-sdk/build/libs/stellar-sdk-jvm-1.18.0.jar", "-DpomFile=../sdk/stellar-sdk/build/publications/jvm/pom-default.xml"], env = { JAVA_HOME = "" } },
+  { argv = ["python3", "-I", "gentypes.py", "--version", "1.19.0", "--jar", "../../../sdk/stellar-sdk/build/libs/stellar-sdk-jvm-1.19.0.jar", "--out", "../../target/testees/kmp/dev/src/main/kotlin/org/shapekit/testee/TypesGen.kt"], dir = "testees/kmp" },
+  { argv = ["mvn", "-B", "-q", "-Dmaven.repo.local=target/testees/kmp/m2", "install:install-file", "-Dfile=../sdk/stellar-sdk/build/libs/stellar-sdk-jvm-1.19.0.jar", "-DpomFile=../sdk/stellar-sdk/build/publications/jvm/pom-default.xml"], env = { JAVA_HOME = "" } },
   { argv = ["mvn", "-B", "-q", "-Dmaven.repo.local=target/testees/kmp/m2", "-f", "target/testees/kmp/dev/pom.xml", "-DskipTests", "package"], env = { JAVA_HOME = "" } },
 ]
 command = ["java", "-jar", "target/testees/kmp/dev/build/testee.jar"]
@@ -612,13 +612,13 @@ schema = 1
 
 [sdk.dart]
 package = "stellar_flutter_sdk"
-current = "3.12.0"            # StellarSDK.versionNumber in the checkout's lib/src/stellar_sdk.dart
+current = "3.13.0"            # StellarSDK.versionNumber in the checkout's lib/src/stellar_sdk.dart
 issues_repo = "Soneso/stellar_flutter_sdk"
 timeout_ms = 10000
 memory = { resource = "data", mib = 4096 }
 
 [[sdk.dart.versions]]
-version = "3.12.0"
+version = "3.13.0"
 build = [
   { argv = ["rm", "-rf", "target/testees/dart/dev"] },
   { argv = ["mkdir", "-p", "target/testees/dart/dev"] },
@@ -668,12 +668,12 @@ option sets it instead. Keep this file, for example as
         {
             "type": "path",
             "url": "../../../../../sdk",
-            "options": {"symlink": false, "versions": {"soneso/stellar-php-sdk": "1.18.0"}}
+            "options": {"symlink": false, "versions": {"soneso/stellar-php-sdk": "1.19.0"}}
         }
     ],
     "require": {
         "php": ">=8.1",
-        "soneso/stellar-php-sdk": "1.18.0"
+        "soneso/stellar-php-sdk": "1.19.0"
     },
     "autoload": {
         "psr-4": {"Shapekit\\Testee\\": "src/"}
@@ -689,13 +689,13 @@ schema = 1
 
 [sdk.php]
 package = "soneso/stellar-php-sdk"
-current = "1.18.0"            # StellarSDK::VERSION_NR in the checkout
+current = "1.19.0"            # StellarSDK::VERSION_NR in the checkout
 issues_repo = "Soneso/stellar-php-sdk"
 timeout_ms = 10000
 memory = { resource = "as", mib = 4096 }
 
 [[sdk.php.versions]]
-version = "1.18.0"
+version = "1.19.0"
 build = [
   { argv = ["rm", "-rf", "target/testees/php/dev"] },
   { argv = ["mkdir", "-p", "target/testees/php/dev"] },

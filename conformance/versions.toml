@@ -310,7 +310,7 @@ max_protocol = 30
 
 [sdk.soroban]
 package = "soroban-sdk"
-current = "29.0.1"
+current = "30.0.0"
 issues_repo = "stellar/rs-soroban-sdk"
 timeout_ms = 10000
 memory = { resource = "as", mib = 4096 }
@@ -332,6 +332,15 @@ build = [
 ]
 command = ["target/testees/soroban/29.0.1/release/shapekit-testee-soroban"]
 max_protocol = 29
+
+# 30.0.0: newest 30.x release; xdr v30.0 (4f524bba), protocols up to 30
+[[sdk.soroban.versions]]
+version = "30.0.0"
+build = [
+  { argv = ["cargo", "build", "--release", "--locked", "--manifest-path", "testees/soroban/versions/30.0.0/Cargo.toml", "--target-dir", "target/testees/soroban/30.0.0"] },
+]
+command = ["target/testees/soroban/30.0.0/release/shapekit-testee-soroban"]
+max_protocol = 30
 
 [sdk.python]
 package = "stellar-sdk"
@@ -389,12 +398,12 @@ max_protocol = 30
 
 [sdk.dart]
 package = "stellar_flutter_sdk"
-current = "3.12.0"
+current = "3.13.0"
 issues_repo = "Soneso/stellar_flutter_sdk"
 timeout_ms = 10000
 memory = { resource = "data", mib = 4096 }
 
-# 3.12.0: newest 3.x release; named in known-failures/dart.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
+# 3.12.0: named in known-failures/dart.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
 [[sdk.dart.versions]]
 version = "3.12.0"
 build = [
@@ -408,14 +417,28 @@ build = [
 command = ["target/testees/dart/3.12.0/testee"]
 max_protocol = 30
 
+# 3.13.0: newest 3.x release; xdr curr from v30.0 (579a90b2), protocols up to 30
+[[sdk.dart.versions]]
+version = "3.13.0"
+build = [
+  { argv = ["rm", "-rf", "target/testees/dart/3.13.0"] },
+  { argv = ["mkdir", "-p", "target/testees/dart/3.13.0"] },
+  { argv = ["cp", "-R", "testees/dart/bin", "testees/dart/lib", "testees/dart/test", "testees/dart/tool", "testees/dart/versions/3.13.0/pubspec.yaml", "testees/dart/versions/3.13.0/pubspec.lock", "target/testees/dart/3.13.0/"] },
+  { argv = ["flutter", "pub", "get", "--enforce-lockfile"], dir = "target/testees/dart/3.13.0" },
+  { argv = ["dart", "run", "tool/gentypes.dart", "../../../../schema/xdr/v30.0/xdr.json", "lib/tables_gen.dart"], dir = "target/testees/dart/3.13.0" },
+  { argv = ["dart", "compile", "exe", "bin/main.dart", "-o", "testee"], dir = "target/testees/dart/3.13.0" },
+]
+command = ["target/testees/dart/3.13.0/testee"]
+max_protocol = 30
+
 [sdk.php]
 package = "soneso/stellar-php-sdk"
-current = "1.18.0"
+current = "1.19.0"
 issues_repo = "Soneso/stellar-php-sdk"
 timeout_ms = 10000
 memory = { resource = "as", mib = 4096 }
 
-# 1.18.0: newest 1.x release; named in known-failures/php.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
+# 1.18.0: named in known-failures/php.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
 [[sdk.php.versions]]
 version = "1.18.0"
 build = [
@@ -426,6 +449,19 @@ build = [
   { argv = ["php", "tools/gentypes.php", "../../../../schema/xdr/v30.0/xdr.json", "src/TablesGen.php"], dir = "target/testees/php/1.18.0" },
 ]
 command = ["php", "target/testees/php/1.18.0/bin/testee.php"]
+max_protocol = 30
+
+# 1.19.0: newest 1.x release; xdr curr from v30.0 (579a90b2), protocols up to 30
+[[sdk.php.versions]]
+version = "1.19.0"
+build = [
+  { argv = ["rm", "-rf", "target/testees/php/1.19.0"] },
+  { argv = ["mkdir", "-p", "target/testees/php/1.19.0"] },
+  { argv = ["cp", "-R", "testees/php/bin", "testees/php/src", "testees/php/tests", "testees/php/tools", "testees/php/versions/1.19.0/composer.json", "testees/php/versions/1.19.0/composer.lock", "target/testees/php/1.19.0/"] },
+  { argv = ["composer", "install", "--no-interaction", "--no-progress", "--no-dev"], dir = "target/testees/php/1.19.0" },
+  { argv = ["php", "tools/gentypes.php", "../../../../schema/xdr/v30.0/xdr.json", "src/TablesGen.php"], dir = "target/testees/php/1.19.0" },
+]
+command = ["php", "target/testees/php/1.19.0/bin/testee.php"]
 max_protocol = 30
 
 [sdk.dotnet]
@@ -455,12 +491,12 @@ max_protocol = 30
 
 [sdk.kmp]
 package = "com.soneso.stellar:stellar-sdk-jvm"
-current = "1.18.0"
+current = "1.19.0"
 issues_repo = "Soneso/kmp-stellar-sdk"
 timeout_ms = 15000
 memory = { resource = "data", mib = 4096 }
 
-# 1.18.0: newest 1.x release; named in known-failures/kmp.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
+# 1.18.0: named in known-failures/kmp.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
 [[sdk.kmp.versions]]
 version = "1.18.0"
 build = [
@@ -468,6 +504,16 @@ build = [
   { argv = ["scripts/check-jars.sh", "target/testees/kmp/1.18.0/lib", "testees/kmp/versions/1.18.0/lib.sha256"] },
 ]
 command = ["java", "-jar", "target/testees/kmp/1.18.0/testee.jar"]
+max_protocol = 30
+
+# 1.19.0: newest 1.x release; xdr curr from v30.0 (579a90b2), protocols up to 30
+[[sdk.kmp.versions]]
+version = "1.19.0"
+build = [
+  { argv = ["scripts/with-java.sh", "mvn", "-B", "-q", "-f", "testees/kmp/versions/1.19.0/pom.xml", "-DskipTests", "package"] },
+  { argv = ["scripts/check-jars.sh", "target/testees/kmp/1.19.0/lib", "testees/kmp/versions/1.19.0/lib.sha256"] },
+]
+command = ["java", "-jar", "target/testees/kmp/1.19.0/testee.jar"]
 max_protocol = 30
 
 [sdk.stellar-cli]

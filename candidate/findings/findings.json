@@ -22,14 +22,14 @@
     {
       "kind": "conformance",
       "path": "candidate/findings/inputs/conformance-dart.json",
-      "sha256": "c7fc472d415fb7d765985f044079f6e2e62ad3c926432bdc8f1b37b40bca3a80",
-      "detail": "corpus 0.2.0, dart@3.12.0"
+      "sha256": "784c43af4eb99de79a8a48ddb32463c2f655954dbeade11a95692989b20cc781",
+      "detail": "corpus 0.2.0, dart@3.12.0 dart@3.13.0"
     },
     {
       "kind": "conformance",
       "path": "candidate/findings/inputs/conformance-php.json",
-      "sha256": "e1a6272c54d1eae3644c222512cadbcca05aa01755795547741914573d436d08",
-      "detail": "corpus 0.2.0, php@1.18.0"
+      "sha256": "6dd45b4bc4f41972e930c78ccf2ccaef2474880ea55bb739672effbe3e933849",
+      "detail": "corpus 0.2.0, php@1.18.0 php@1.19.0"
     },
     {
       "kind": "conformance",
@@ -40,8 +40,8 @@
     {
       "kind": "conformance",
       "path": "candidate/findings/inputs/conformance-kmp.json",
-      "sha256": "017d2748922b263ca724d92b9c7198024ad01816a35f3c646447fe9d7147b1d8",
-      "detail": "corpus 0.2.0, kmp@1.18.0"
+      "sha256": "c56df66c1de3f0c93f142f4a5333746fd6b9e0b7b5c1f62551fcfdb2fa2a54fe",
+      "detail": "corpus 0.2.0, kmp@1.18.0 kmp@1.19.0"
     },
     {
       "kind": "conformance",
@@ -52,7 +52,7 @@
   ],
   "summary": {
     "findings": 46,
-    "failures": 847,
+    "failures": 889,
     "unmapped": 0,
     "by_component": {
       "go-stellar-sdk": {
@@ -2040,10 +2040,12 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ]
         }
       ],
@@ -2051,7 +2053,9 @@
         "dotnet@16.0.0",
         "dotnet@17.0.0",
         "kmp@1.18.0",
-        "php@1.18.0"
+        "kmp@1.19.0",
+        "php@1.18.0",
+        "php@1.19.0"
       ],
       "occurrences": [
         {
@@ -2158,6 +2162,34 @@
           "entry": "soroban.scval-shapes.synth-symbol-33-bytes",
           "at": "dart@3.12.0",
           "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "soroban.auth-trees.p30-declared-depth-493",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_encode, mainnet/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "soroban.auth-trees.synth-auth-depth-494-over-cap",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "soroban.scval-shapes.synth-scmap-depth-198-over-cap",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "soroban.scval-shapes.synth-scvec-depth-247-over-cap",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
         }
       ]
     },
@@ -2208,11 +2240,13 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
             "3.12.0"
-          ]
+          ],
+          "passes_from": "3.13.0"
         }
       ],
       "other_sdks": [
@@ -2344,11 +2378,13 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
             "3.12.0"
-          ]
+          ],
+          "passes_from": "3.13.0"
         }
       ],
       "other_sdks": [
@@ -2397,11 +2433,13 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
             "3.12.0"
-          ]
+          ],
+          "passes_from": "3.13.0"
         }
       ],
       "other_sdks": [
@@ -2436,7 +2474,7 @@
         "CAP-0040"
       ],
       "minimal_entry": "cap40.signed-payload-signer.p28-set-options-empty-payload",
-      "reproduce": "shapekit conformance run --sdk dart --version 3.12.0 --entry cap40.signed-payload-signer.p28-set-options-empty-payload",
+      "reproduce": "shapekit conformance run --sdk dart --version 3.13.0 --entry cap40.signed-payload-signer.p28-set-options-empty-payload",
       "status": "wont-fix",
       "reason": "documented choice before the cut-off: PR #171 (2026-08-10) and documentation/sep/sep-51.md L554-L580 refuse an empty signed payload in XDR-JSON on purpose; and no ledger holds the shape, because core refuses every witness at submit (txMALFORMED or SET_OPTIONS_BAD_SIGNER)",
       "cause": "toXdrJsonValue renders a signed-payload signer as its P strkey, and StrKey refuses an empty payload (lib/src/key_pair.dart L433 at 3.12.0), so the XDR-JSON of an envelope with such a signer is refused. Every witness is synthetic or an envelope core refused at submit; no ledger holds the shape.",
@@ -2458,16 +2496,20 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ]
         }
       ],
       "other_sdks": [
         "kmp@1.18.0",
+        "kmp@1.19.0",
         "php@1.18.0",
+        "php@1.19.0",
         "stellar-cli@28.1.0",
         "stellar-cli@30.0.1"
       ],
@@ -2506,6 +2548,41 @@
           "entry": "cap40.signed-payload-signer.synth-empty-payload-signer",
           "at": "dart@3.12.0",
           "what": "diverges-from-network (1 check(s): any/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "cap40.signed-payload-signer.p28-extra-signer-empty-payload",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "cap40.signed-payload-signer.p28-set-options-empty-payload",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "cap40.signed-payload-signer.p30-extra-signer-empty-payload",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "cap40.signed-payload-signer.p30-set-options-empty-payload",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "dart@3.13.0",
+          "entry": "cap40.signed-payload-signer.synth-empty-payload-signer",
+          "at": "dart@3.13.0",
+          "what": "diverges-from-network (1 check(s): any/decode_json)"
         }
       ]
     },
@@ -2542,11 +2619,13 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
             "3.12.0"
-          ]
+          ],
+          "passes_from": "3.13.0"
         }
       ],
       "other_sdks": [
@@ -2650,18 +2729,22 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ]
         }
       ],
       "other_sdks": [
         "dart@3.12.0",
+        "dart@3.13.0",
         "dotnet@16.0.0",
         "dotnet@17.0.0",
-        "kmp@1.18.0"
+        "kmp@1.18.0",
+        "kmp@1.19.0"
       ],
       "occurrences": [
         {
@@ -2796,6 +2879,34 @@
           "entry": "soroban.scval-shapes.synth-symbol-33-bytes",
           "at": "php@1.18.0",
           "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "soroban.auth-trees.p30-declared-depth-493",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_encode, mainnet/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "soroban.auth-trees.synth-auth-depth-494-over-cap",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "soroban.scval-shapes.synth-scmap-depth-198-over-cap",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "soroban.scval-shapes.synth-scvec-depth-247-over-cap",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
         }
       ]
     },
@@ -2871,11 +2982,13 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -3175,11 +3288,13 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -3666,11 +3781,13 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -3822,17 +3939,20 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
         "dotnet@16.0.0",
         "dotnet@17.0.0",
         "kmp@1.18.0",
+        "kmp@1.19.0",
         "stellar-cli@28.1.0",
         "stellar-cli@30.0.1"
       ],
@@ -3883,7 +4003,7 @@
         "CAP-0040"
       ],
       "minimal_entry": "cap40.signed-payload-signer.p28-set-options-empty-payload",
-      "reproduce": "shapekit conformance run --sdk php --version 1.18.0 --entry cap40.signed-payload-signer.p28-set-options-empty-payload",
+      "reproduce": "shapekit conformance run --sdk php --version 1.19.0 --entry cap40.signed-payload-signer.p28-set-options-empty-payload",
       "status": "wont-fix",
       "reason": "no ledger holds the shape: every witness is an envelope core refused at submit (SET_OPTIONS_BAD_SIGNER, or the extra-signer form refused) or a synthetic value, and SEP-51 gives the value no form; the same documented choice as the Dart and KMP sdks",
       "cause": "The signed-payload signer renders as its P strkey and the encoder refuses an empty payload (\"Zero-length signed payload has no SEP-23 strkey representation\"). Every witness is synthetic or an envelope core refused at submit; no ledger holds the shape.",
@@ -3905,16 +4025,20 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ]
         }
       ],
       "other_sdks": [
         "dart@3.12.0",
+        "dart@3.13.0",
         "kmp@1.18.0",
+        "kmp@1.19.0",
         "stellar-cli@28.1.0",
         "stellar-cli@30.0.1"
       ],
@@ -3953,6 +4077,41 @@
           "entry": "cap40.signed-payload-signer.synth-empty-payload-signer",
           "at": "php@1.18.0",
           "what": "diverges-from-network (1 check(s): any/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "cap40.signed-payload-signer.p28-extra-signer-empty-payload",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "cap40.signed-payload-signer.p28-set-options-empty-payload",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "cap40.signed-payload-signer.p30-extra-signer-empty-payload",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "cap40.signed-payload-signer.p30-set-options-empty-payload",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "cap40.signed-payload-signer.synth-empty-payload-signer",
+          "at": "php@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_json)"
         }
       ]
     },
@@ -3989,11 +4148,13 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -4043,7 +4204,7 @@
         "CAP-0027"
       ],
       "minimal_entry": "cap27.muxed-accounts.synth-textual-muxed-id-noncanonical",
-      "reproduce": "shapekit conformance run --sdk php --version 1.18.0 --entry cap27.muxed-accounts.synth-textual-muxed-id-noncanonical",
+      "reproduce": "shapekit conformance run --sdk php --version 1.19.0 --entry cap27.muxed-accounts.synth-textual-muxed-id-noncanonical",
       "status": "wont-fix",
       "reason": "not a defect: a php int cannot hold ids from 2^63 up, so a negative int is the sdk's representation of those ids and the only way to pass them to MuxedAccount::__construct; main documents it since #226 (getId, getIdAsString), after #220",
       "cause": "MuxedAccount::__construct takes ?int $id and checks only the account (Soneso/StellarSDK/MuxedAccount.php L67-L74), so -1 and -16 become the muxed ids 18446744073709551615 and 18446744073709551600 when the account is encoded: a value that encodes a different id, the class of js-stellar-sdk#1785.",
@@ -4058,10 +4219,12 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ]
         }
       ],
@@ -4071,6 +4234,13 @@
           "on": "php@1.18.0",
           "entry": "cap27.muxed-accounts.synth-textual-muxed-id-noncanonical",
           "at": "php@1.18.0",
+          "what": "diverges-from-network (21 check(s): case 0/id_parse, case 1/id_parse, case 2/id_parse, case 3/id_parse)"
+        },
+        {
+          "source": "conformance",
+          "on": "php@1.19.0",
+          "entry": "cap27.muxed-accounts.synth-textual-muxed-id-noncanonical",
+          "at": "php@1.19.0",
           "what": "diverges-from-network (21 check(s): case 0/id_parse, case 1/id_parse, case 2/id_parse, case 3/id_parse)"
         }
       ]
@@ -5016,6 +5186,7 @@
       ],
       "other_sdks": [
         "kmp@1.18.0",
+        "kmp@1.19.0",
         "php@1.18.0",
         "stellar-cli@28.1.0",
         "stellar-cli@30.0.1"
@@ -5572,11 +5743,13 @@
         {
           "on": "kmp",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -5824,11 +5997,13 @@
         {
           "on": "kmp",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -5997,18 +6172,22 @@
         {
           "on": "kmp",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ]
         }
       ],
       "other_sdks": [
         "dart@3.12.0",
+        "dart@3.13.0",
         "dotnet@16.0.0",
         "dotnet@17.0.0",
-        "php@1.18.0"
+        "php@1.18.0",
+        "php@1.19.0"
       ],
       "occurrences": [
         {
@@ -6136,6 +6315,34 @@
           "entry": "soroban.scval-shapes.synth-symbol-33-bytes",
           "at": "kmp@1.18.0",
           "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.auth-trees.p30-declared-depth-493",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_encode, mainnet/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.auth-trees.synth-auth-depth-494-over-cap",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.synth-scmap-depth-198-over-cap",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.synth-scvec-depth-247-over-cap",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (1 check(s): any/decode_encode)"
         }
       ]
     },
@@ -6149,7 +6356,7 @@
         "CAP-0046-11"
       ],
       "minimal_entry": "soroban.scval-shapes.synth-event-vec-depth-101",
-      "reproduce": "shapekit conformance run --sdk kmp --version 1.18.0 --entry soroban.scval-shapes.synth-event-vec-depth-101",
+      "reproduce": "shapekit conformance run --sdk kmp --version 1.19.0 --entry soroban.scval-shapes.synth-event-vec-depth-101",
       "status": "filed",
       "link": "https://github.com/Soneso/kmp-stellar-sdk/issues/169",
       "draft": "candidate/findings/issues/kmp-soroban.auth-trees.p30-declared-depth-245.md",
@@ -6181,10 +6388,12 @@
         {
           "on": "kmp",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ]
         }
       ],
@@ -6293,6 +6502,104 @@
           "entry": "soroban.scval-shapes.synth-scvec-depth-246-deepest-accepted",
           "at": "kmp@1.18.0",
           "what": "diverges-from-network (1 check(s): any/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.auth-trees.p30-declared-depth-245",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.auth-trees.p30-declared-depth-246",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.auth-trees.p30-declared-depth-492",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.auth-trees.synth-auth-depth-493-deepest-accepted",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): any/decode_json, any/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-map-depth-max-envelope",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-map-depth-max-meta",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-map-depth-over",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-map-mixed-keys-sorted-meta",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-vec-depth-max-envelope",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-vec-depth-max-meta",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.p30-vec-depth-over",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (4 check(s): testnet/decode_json, testnet/encode_json, mainnet/decode_json, mainnet/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.synth-event-vec-depth-101",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): any/decode_json, any/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.synth-scmap-depth-197-deepest-accepted",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): any/decode_json, any/encode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "soroban.scval-shapes.synth-scvec-depth-246-deepest-accepted",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): any/decode_json, any/encode_json)"
         }
       ]
     },
@@ -6305,7 +6612,7 @@
         "CAP-0040"
       ],
       "minimal_entry": "cap40.signed-payload-signer.p28-set-options-empty-payload",
-      "reproduce": "shapekit conformance run --sdk kmp --version 1.18.0 --entry cap40.signed-payload-signer.p28-set-options-empty-payload",
+      "reproduce": "shapekit conformance run --sdk kmp --version 1.19.0 --entry cap40.signed-payload-signer.p28-set-options-empty-payload",
       "status": "wont-fix",
       "reason": "documented choice before the cut-off (PR #57, 2026-08-06; docs/sep/sep-51.md L454 and L504), and no ledger holds the shape: core refuses every witness at submit",
       "cause": "XdrJson renders a signed-payload signer as its P strkey and fails for an empty payload (commonMain/kotlin/com/soneso/stellar/sdk/xdr/XdrJson.kt L536 at 1.18.0, \"has an empty signed payload, which has no strkey form\"). Every witness is synthetic or an envelope core refused at submit; no ledger holds the shape.",
@@ -6327,16 +6634,20 @@
         {
           "on": "kmp",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ]
         }
       ],
       "other_sdks": [
         "dart@3.12.0",
+        "dart@3.13.0",
         "php@1.18.0",
+        "php@1.19.0",
         "stellar-cli@28.1.0",
         "stellar-cli@30.0.1"
       ],
@@ -6374,6 +6685,41 @@
           "on": "kmp@1.18.0",
           "entry": "cap40.signed-payload-signer.synth-empty-payload-signer",
           "at": "kmp@1.18.0",
+          "what": "diverges-from-network (1 check(s): any/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "cap40.signed-payload-signer.p28-extra-signer-empty-payload",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "cap40.signed-payload-signer.p28-set-options-empty-payload",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "cap40.signed-payload-signer.p30-extra-signer-empty-payload",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "cap40.signed-payload-signer.p30-set-options-empty-payload",
+          "at": "kmp@1.19.0",
+          "what": "diverges-from-network (2 check(s): testnet/decode_json, mainnet/decode_json)"
+        },
+        {
+          "source": "conformance",
+          "on": "kmp@1.19.0",
+          "entry": "cap40.signed-payload-signer.synth-empty-payload-signer",
+          "at": "kmp@1.19.0",
           "what": "diverges-from-network (1 check(s): any/decode_json)"
         }
       ]
@@ -7838,6 +8184,7 @@
       "other_sdks": [
         "dotnet@17.0.0",
         "kmp@1.18.0",
+        "kmp@1.19.0",
         "php@1.18.0"
       ],
       "occurrences": [
@@ -7925,6 +8272,7 @@
         "dotnet@16.0.0",
         "dotnet@17.0.0",
         "kmp@1.18.0",
+        "kmp@1.19.0",
         "php@1.18.0"
       ],
       "occurrences": [
@@ -8098,8 +8446,11 @@
       ],
       "other_sdks": [
         "dart@3.12.0",
+        "dart@3.13.0",
         "kmp@1.18.0",
-        "php@1.18.0"
+        "kmp@1.19.0",
+        "php@1.18.0",
+        "php@1.19.0"
       ],
       "occurrences": [
         {
@@ -8439,11 +8790,13 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
             "3.12.0"
-          ]
+          ],
+          "passes_from": "3.13.0"
         }
       ],
       "other_sdks": [
@@ -8525,11 +8878,13 @@
         {
           "on": "dart",
           "tested": [
-            "3.12.0"
+            "3.12.0",
+            "3.13.0"
           ],
           "failing": [
             "3.12.0"
-          ]
+          ],
+          "passes_from": "3.13.0"
         }
       ],
       "other_sdks": [
@@ -8726,11 +9081,13 @@
         {
           "on": "kmp",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -8783,11 +9140,13 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [
@@ -8835,11 +9194,13 @@
         {
           "on": "php",
           "tested": [
-            "1.18.0"
+            "1.18.0",
+            "1.19.0"
           ],
           "failing": [
             "1.18.0"
-          ]
+          ],
+          "passes_from": "1.19.0"
         }
       ],
       "other_sdks": [

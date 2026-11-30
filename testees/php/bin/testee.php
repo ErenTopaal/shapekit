@@ -36,11 +36,12 @@ while (($line = fgets($in)) !== false) {
     }
     $response = Ops::handleLine($line);
     try {
-        $out = json_encode($response, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+        // the depth the requests are read with: a deep tree the sdk decodes must also be written
+        $out = json_encode($response, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION, Ops::JSON_DEPTH);
     } catch (JsonException $e) {
         if ($response['status'] === 'error') {
             // an sdk message that is not utf-8 keeps the answer's class; only its text changes
-            $out = json_encode($response, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+            $out = json_encode($response, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE, Ops::JSON_DEPTH);
         } else {
             // a result with no json form is the testee failing to answer, not the sdk's verdict
             $out = json_encode([

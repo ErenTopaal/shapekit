@@ -463,8 +463,8 @@ jobs:
           path: |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
-            target/testees/soroban/29.0.1
-          key: testee-soroban-29.0.1-${{ hashFiles('testees/soroban/versions/29.0.1/Cargo.lock') }}
+            target/testees/soroban/30.0.0
+          key: testee-soroban-30.0.0-${{ hashFiles('testees/soroban/versions/30.0.0/Cargo.lock') }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: shapekit
@@ -472,12 +472,12 @@ jobs:
       - name: rustfmt, clippy and unit tests of the soroban testee
         run: |
           set -euo pipefail
-          m=testees/soroban/versions/29.0.1/Cargo.toml
-          t=target/testees/soroban/29.0.1
+          m=testees/soroban/versions/30.0.0/Cargo.toml
+          t=target/testees/soroban/30.0.0
           rustfmt --edition 2024 --check testees/soroban/src/*.rs testees/soroban/*.rs
           cargo clippy --locked --all-targets --manifest-path "$m" --target-dir "$t" -- -D warnings
           cargo test --locked --manifest-path "$m" --target-dir "$t"
-      - name: conformance run on soroban-sdk 29.0.1
+      - name: conformance run on soroban-sdk 30.0.0
         run: |
           set -euo pipefail
           chmod +x "$RUNNER_TEMP/bin/shapekit"
@@ -501,13 +501,13 @@ jobs:
         with:
           name: shapekit
           path: ${{ runner.temp }}/bin
-      - name: conformance run on stellar_flutter_sdk 3.12.0
+      - name: conformance run on stellar_flutter_sdk 3.13.0
         run: |
           set -euo pipefail
           chmod +x "$RUNNER_TEMP/bin/shapekit"
           "$RUNNER_TEMP/bin/shapekit" conformance run --sdk dart --out target/conformance-dart
       - name: dart analyze and unit tests of the dart testee
-        working-directory: target/testees/dart/3.12.0
+        working-directory: target/testees/dart/3.13.0
         run: dart analyze --fatal-infos bin lib test tool && dart test
       - name: matrix to the job summary
         if: ${{ !cancelled() }}
@@ -531,13 +531,13 @@ jobs:
         with:
           name: shapekit
           path: ${{ runner.temp }}/bin
-      - name: conformance run on soneso/stellar-php-sdk 1.18.0
+      - name: conformance run on soneso/stellar-php-sdk 1.19.0
         run: |
           set -euo pipefail
           chmod +x "$RUNNER_TEMP/bin/shapekit"
           "$RUNNER_TEMP/bin/shapekit" conformance run --sdk php --out target/conformance-php
       - name: unit checks of the php testee
-        run: php target/testees/php/1.18.0/tests/run.php
+        run: php target/testees/php/1.19.0/tests/run.php
       - name: matrix to the job summary
         if: ${{ !cancelled() }}
         run: |

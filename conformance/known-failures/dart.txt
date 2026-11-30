@@ -1,43 +1,43 @@
 # known failures of stellar_flutter_sdk (dart testee), one line per entry; the findings are in
 # the candidate lane (candidate/findings/triage.toml). an issue is the upstream issue once
 # filed, the drafted body under candidate/findings/issues/ until then
-cap03.offer-liabilities.synth-negative-offer-id * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/295 any/decode_json, any/encode_json
-cap03.offer-liabilities.synth-textual-offer-id-noncanonical * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/294 case 0/id_parse, case 1/id_parse, case 3/id_parse, case 4/id_parse, case 7/id_parse, case 8/id_parse, case 9/id_parse, case 10/id_parse, case 12/id_parse, case 13/id_parse
-cap21.preconditions.synth-extra-signers-3 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-cap23.claimable-balances.synth-claimants-11 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-cap26.inflation.p11-inflation-not-time * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/292 mainnet/tx_hash 0, testnet/tx_hash 0
-cap26.inflation.p11-inflation-payout * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/292 mainnet/tx_hash 0, testnet/tx_hash 0
+cap03.offer-liabilities.synth-negative-offer-id 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/295 any/decode_json, any/encode_json
+cap03.offer-liabilities.synth-textual-offer-id-noncanonical 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/294 case 0/id_parse, case 1/id_parse, case 3/id_parse, case 4/id_parse, case 7/id_parse, case 8/id_parse, case 9/id_parse, case 10/id_parse, case 12/id_parse, case 13/id_parse
+cap21.preconditions.synth-extra-signers-3 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+cap23.claimable-balances.synth-claimants-11 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+cap26.inflation.p11-inflation-not-time 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/292 mainnet/tx_hash 0, testnet/tx_hash 0
+cap26.inflation.p11-inflation-payout 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/292 mainnet/tx_hash 0, testnet/tx_hash 0
 cap40.signed-payload-signer.p28-extra-signer-empty-payload * diverges-from-network candidate/findings/triage.toml mainnet/decode_json, testnet/decode_json
 cap40.signed-payload-signer.p28-set-options-empty-payload * diverges-from-network candidate/findings/triage.toml mainnet/decode_json, testnet/decode_json
 cap40.signed-payload-signer.p30-extra-signer-empty-payload * diverges-from-network candidate/findings/triage.toml mainnet/decode_json, testnet/decode_json
 cap40.signed-payload-signer.p30-set-options-empty-payload * diverges-from-network candidate/findings/triage.toml mainnet/decode_json, testnet/decode_json
 cap40.signed-payload-signer.synth-empty-payload-signer * diverges-from-network candidate/findings/triage.toml any/decode_json
-cap40.signed-payload-signer.synth-payload-65-bytes * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-cap71.credentials.golden-e25799a2e2e9eea2-17 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 any/decode_encode, any/decode_json, any/encode_json, any/tx_hash 0
-classic.max-length.synth-data-value-65-bytes * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-classic.max-length.synth-memo-text-29-bytes * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-classic.max-length.synth-path-6-assets * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-classic.max-length.synth-signature-65-bytes * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-classic.max-length.synth-tx-101-operations * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-classic.max-length.synth-tx-21-signatures * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-classic.memo-bytes.p30-memo-above-max-code-point * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
-classic.memo-bytes.p30-memo-ff * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
-classic.memo-bytes.p30-memo-lone-continuation * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
-classic.memo-bytes.p30-memo-overlong-nul * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
-classic.memo-bytes.p30-memo-surrogate * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
-classic.memo-bytes.p30-memo-truncated-sequence-28 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
-soroban.auth-trees.golden-57a486abce28859d-17 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 any/decode_encode, any/decode_json, any/encode_json, any/tx_hash 0
-soroban.auth-trees.golden-e0d0e3f38b2d55e0-17 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 any/decode_encode, any/decode_json, any/encode_json, any/tx_hash 0
+cap40.signed-payload-signer.synth-payload-65-bytes 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+cap71.credentials.golden-e25799a2e2e9eea2-17 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 any/decode_encode, any/decode_json, any/encode_json, any/tx_hash 0
+classic.max-length.synth-data-value-65-bytes 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+classic.max-length.synth-memo-text-29-bytes 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+classic.max-length.synth-path-6-assets 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+classic.max-length.synth-signature-65-bytes 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+classic.max-length.synth-tx-101-operations 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+classic.max-length.synth-tx-21-signatures 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+classic.memo-bytes.p30-memo-above-max-code-point 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+classic.memo-bytes.p30-memo-ff 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+classic.memo-bytes.p30-memo-lone-continuation 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+classic.memo-bytes.p30-memo-overlong-nul 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+classic.memo-bytes.p30-memo-surrogate 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+classic.memo-bytes.p30-memo-truncated-sequence-28 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+soroban.auth-trees.golden-57a486abce28859d-17 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 any/decode_encode, any/decode_json, any/encode_json, any/tx_hash 0
+soroban.auth-trees.golden-e0d0e3f38b2d55e0-17 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 any/decode_encode, any/decode_json, any/encode_json, any/tx_hash 0
 soroban.auth-trees.p30-declared-depth-493 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 mainnet/decode_encode, testnet/decode_encode
 soroban.auth-trees.synth-auth-depth-494-over-cap * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-soroban.invoke-basics.synth-ghsa-3xhm-spec-outputs-2 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-soroban.scval-shapes.p30-errors-auth-crypto-events-meta * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, testnet/decode_encode, testnet/decode_json, testnet/encode_json
-soroban.scval-shapes.p30-string-not-utf8-envelope * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash
-soroban.scval-shapes.p30-string-not-utf8-meta * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, testnet/decode_encode, testnet/decode_json, testnet/encode_json
-soroban.scval-shapes.p30-symbol-not-utf8 * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
+soroban.invoke-basics.synth-ghsa-3xhm-spec-outputs-2 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+soroban.scval-shapes.p30-errors-auth-crypto-events-meta 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, testnet/decode_encode, testnet/decode_json, testnet/encode_json
+soroban.scval-shapes.p30-string-not-utf8-envelope 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash
+soroban.scval-shapes.p30-string-not-utf8-meta 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, testnet/decode_encode, testnet/decode_json, testnet/encode_json
+soroban.scval-shapes.p30-symbol-not-utf8 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/297 mainnet/decode_encode, mainnet/decode_json, mainnet/encode_json, mainnet/tx_hash 0, testnet/decode_encode, testnet/decode_json, testnet/encode_json, testnet/tx_hash 0
 soroban.scval-shapes.synth-scmap-depth-198-over-cap * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
 soroban.scval-shapes.synth-scvec-depth-247-over-cap * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
-soroban.scval-shapes.synth-symbol-33-bytes * diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
+soroban.scval-shapes.synth-symbol-33-bytes 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/291 any/decode_encode
 # a candidate: AbstractTransaction.fromEnvelopeXdr(..).hash(network) is not the hash the network wrote for transactions whose offers carry a price fraction that is not in lowest terms: the sdk rebuilds the operation and writes 3418153/572181201 where the envelope holds 6836306/1144362402, so it hashes other bytes
 cap03.offer-liabilities.mainnet-37466023 3.12.0 diverges-from-network https://github.com/Soneso/stellar_flutter_sdk/issues/296 mainnet/tx_hash 12, mainnet/tx_hash 236, mainnet/tx_hash 236 inner
 # a candidate: TimeBounds.fromXdr reads the max time with BigInt.toInt (lib/src/transaction.dart L1087-L1092 at 3.12.0), which clamps 18446744073709551615 to 9223372036854775807, and toXdr writes the clamped value back (L1095-L1100), so a transaction core applied with max_time 2^64-1 hashes to another value
