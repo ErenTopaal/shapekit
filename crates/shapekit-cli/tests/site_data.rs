@@ -378,12 +378,23 @@ fn site_data_matches_the_committed_files() {
         "pages/findings.tsx",
     ] {
         let text = read(page);
-        assert!(text.contains("issueSplit("), "{page} does not call issueSplit");
+        assert!(
+            text.contains("issueSplit("),
+            "{page} does not call issueSplit"
+        );
         // the finding counts per status are no headline: no page shows them
-        assert!(!text.contains("by_status"), "{page} shows the findings by status");
+        assert!(
+            !text.contains("by_status"),
+            "{page} shows the findings by status"
+        );
     }
     let home = read("routes/home.tsx");
-    for text in ["s.issues.filed", "s.issues.reportedBefore", "issueSplitText.filed", "issueSplitText.reportedBefore"] {
+    for text in [
+        "s.issues.filed",
+        "s.issues.reportedBefore",
+        "issueSplitText.filed",
+        "issueSplitText.reportedBefore",
+    ] {
         assert!(home.contains(text), "routes/home.tsx lacks {text}");
     }
     for page in ["pages/overview.tsx", "pages/findings.tsx"] {
@@ -403,7 +414,10 @@ fn site_data_matches_the_committed_files() {
         let text = read(page);
         for n in [issues_filed, issues_before, total] {
             for word in ["issues", "findings"] {
-                assert!(!text.contains(&format!("{n} {word}")), "{page} writes {n} {word}");
+                assert!(
+                    !text.contains(&format!("{n} {word}")),
+                    "{page} writes {n} {word}"
+                );
             }
         }
     }
