@@ -2,6 +2,20 @@
 
 A dated public log of what has landed in shapekit. Newest entry first.
 
+## 2026-11-30: upstream response
+
+- Upstream response to the 42 issues that shapekit filed, on 2026-11-30
+  ([docs/architecture.md, section 13.1](docs/architecture.md#131-upstream-response)):
+  19 are fixed and closed, each by a merged pull request. These are all 18 issues in
+  stellar-php-sdk, stellar_flutter_sdk and kmp-stellar-sdk, released in stellar-php-sdk 1.19.0,
+  stellar_flutter_sdk 3.13.0 and kmp-stellar-sdk 1.19.0, and
+  [rs-stellar-xdr#628](https://github.com/stellar/rs-stellar-xdr/issues/628), fixed on the
+  crate's main branch. wallet-backend closed
+  [#813](https://github.com/stellar/wallet-backend/issues/813) and
+  [#819](https://github.com/stellar/wallet-backend/issues/819) and keeps the current behavior.
+  The dotnet-stellar-sdk maintainers will investigate #274 to #278.
+- The corpus runs the three new Soneso releases in `upstream-drift.yml`.
+
 ## 2026-11-20: technical architecture on the docs site
 
 - [docs/architecture.md](docs/architecture.md) describes every part of shapekit, its

@@ -961,40 +961,52 @@ command ([docs/report.md](report.md)).
 
 ### 13.1 Upstream response
 
-On 2026-11-20 the public issue trackers show this response to the 42 issues that shapekit filed:
+On 2026-11-30 the public issue trackers show this response to the 42 issues that shapekit filed:
 
-- 6 issues are fixed and closed, each by a merged pull request:
+- 19 issues are fixed and closed, each by a merged pull request:
 
-  | Issue | Fixed by |
-  |---|---|
-  | [stellar-php-sdk#239](https://github.com/Soneso/stellar-php-sdk/issues/239) | [stellar-php-sdk#251](https://github.com/Soneso/stellar-php-sdk/pull/251) |
-  | [stellar-php-sdk#242](https://github.com/Soneso/stellar-php-sdk/issues/242) | [stellar-php-sdk#250](https://github.com/Soneso/stellar-php-sdk/pull/250) |
-  | [stellar-php-sdk#244](https://github.com/Soneso/stellar-php-sdk/issues/244) | [stellar-php-sdk#249](https://github.com/Soneso/stellar-php-sdk/pull/249) |
-  | [stellar_flutter_sdk#292](https://github.com/Soneso/stellar_flutter_sdk/issues/292) | [stellar_flutter_sdk#302](https://github.com/Soneso/stellar_flutter_sdk/pull/302) |
-  | [stellar_flutter_sdk#296](https://github.com/Soneso/stellar_flutter_sdk/issues/296) | [stellar_flutter_sdk#303](https://github.com/Soneso/stellar_flutter_sdk/pull/303) |
-  | [kmp-stellar-sdk#168](https://github.com/Soneso/kmp-stellar-sdk/issues/168) | [kmp-stellar-sdk#174](https://github.com/Soneso/kmp-stellar-sdk/pull/174) |
+  | Issue | Fixed by | First release with the fix |
+  |---|---|---|
+  | [stellar-php-sdk#239](https://github.com/Soneso/stellar-php-sdk/issues/239) | [stellar-php-sdk#251](https://github.com/Soneso/stellar-php-sdk/pull/251) | stellar-php-sdk 1.19.0 |
+  | [stellar-php-sdk#240](https://github.com/Soneso/stellar-php-sdk/issues/240) | [stellar-php-sdk#256](https://github.com/Soneso/stellar-php-sdk/pull/256) | stellar-php-sdk 1.19.0 |
+  | [stellar-php-sdk#241](https://github.com/Soneso/stellar-php-sdk/issues/241) | [stellar-php-sdk#253](https://github.com/Soneso/stellar-php-sdk/pull/253) | stellar-php-sdk 1.19.0 |
+  | [stellar-php-sdk#242](https://github.com/Soneso/stellar-php-sdk/issues/242) | [stellar-php-sdk#250](https://github.com/Soneso/stellar-php-sdk/pull/250) | stellar-php-sdk 1.19.0 |
+  | [stellar-php-sdk#243](https://github.com/Soneso/stellar-php-sdk/issues/243) | [stellar-php-sdk#255](https://github.com/Soneso/stellar-php-sdk/pull/255) | stellar-php-sdk 1.19.0 |
+  | [stellar-php-sdk#244](https://github.com/Soneso/stellar-php-sdk/issues/244) | [stellar-php-sdk#249](https://github.com/Soneso/stellar-php-sdk/pull/249) | stellar-php-sdk 1.19.0 |
+  | [stellar_flutter_sdk#291](https://github.com/Soneso/stellar_flutter_sdk/issues/291) | [stellar_flutter_sdk#307](https://github.com/Soneso/stellar_flutter_sdk/pull/307) | stellar_flutter_sdk 3.13.0 |
+  | [stellar_flutter_sdk#292](https://github.com/Soneso/stellar_flutter_sdk/issues/292) | [stellar_flutter_sdk#302](https://github.com/Soneso/stellar_flutter_sdk/pull/302) | stellar_flutter_sdk 3.13.0 |
+  | [stellar_flutter_sdk#293](https://github.com/Soneso/stellar_flutter_sdk/issues/293) | [stellar_flutter_sdk#308](https://github.com/Soneso/stellar_flutter_sdk/pull/308) | stellar_flutter_sdk 3.13.0 |
+  | [stellar_flutter_sdk#294](https://github.com/Soneso/stellar_flutter_sdk/issues/294) | [stellar_flutter_sdk#309](https://github.com/Soneso/stellar_flutter_sdk/pull/309) | stellar_flutter_sdk 3.13.0 |
+  | [stellar_flutter_sdk#295](https://github.com/Soneso/stellar_flutter_sdk/issues/295) | [stellar_flutter_sdk#309](https://github.com/Soneso/stellar_flutter_sdk/pull/309) | stellar_flutter_sdk 3.13.0 |
+  | [stellar_flutter_sdk#296](https://github.com/Soneso/stellar_flutter_sdk/issues/296) | [stellar_flutter_sdk#303](https://github.com/Soneso/stellar_flutter_sdk/pull/303) | stellar_flutter_sdk 3.13.0 |
+  | [stellar_flutter_sdk#297](https://github.com/Soneso/stellar_flutter_sdk/issues/297) | [stellar_flutter_sdk#312](https://github.com/Soneso/stellar_flutter_sdk/pull/312) | stellar_flutter_sdk 3.13.0 |
+  | [kmp-stellar-sdk#168](https://github.com/Soneso/kmp-stellar-sdk/issues/168) | [kmp-stellar-sdk#174](https://github.com/Soneso/kmp-stellar-sdk/pull/174) | kmp-stellar-sdk 1.19.0 |
+  | [kmp-stellar-sdk#169](https://github.com/Soneso/kmp-stellar-sdk/issues/169) | [kmp-stellar-sdk#179](https://github.com/Soneso/kmp-stellar-sdk/pull/179) | kmp-stellar-sdk 1.19.0 |
+  | [kmp-stellar-sdk#170](https://github.com/Soneso/kmp-stellar-sdk/issues/170) | [kmp-stellar-sdk#181](https://github.com/Soneso/kmp-stellar-sdk/pull/181) | kmp-stellar-sdk 1.19.0 |
+  | [kmp-stellar-sdk#171](https://github.com/Soneso/kmp-stellar-sdk/issues/171) | [kmp-stellar-sdk#185](https://github.com/Soneso/kmp-stellar-sdk/pull/185) | kmp-stellar-sdk 1.19.0 |
+  | [kmp-stellar-sdk#172](https://github.com/Soneso/kmp-stellar-sdk/issues/172) | [kmp-stellar-sdk#186](https://github.com/Soneso/kmp-stellar-sdk/pull/186) | kmp-stellar-sdk 1.19.0 |
+  | [rs-stellar-xdr#628](https://github.com/stellar/rs-stellar-xdr/issues/628) | [rs-stellar-xdr#648](https://github.com/stellar/rs-stellar-xdr/pull/648) and [#649](https://github.com/stellar/rs-stellar-xdr/pull/649) | none yet (main branch) |
 
-- 12 more issues are confirmed by the maintainers, who state that they will fix them:
-  stellar_flutter_sdk
-  [#291](https://github.com/Soneso/stellar_flutter_sdk/issues/291),
-  [#293](https://github.com/Soneso/stellar_flutter_sdk/issues/293),
-  [#294](https://github.com/Soneso/stellar_flutter_sdk/issues/294),
-  [#295](https://github.com/Soneso/stellar_flutter_sdk/issues/295) and
-  [#297](https://github.com/Soneso/stellar_flutter_sdk/issues/297); stellar-php-sdk
-  [#240](https://github.com/Soneso/stellar-php-sdk/issues/240),
-  [#241](https://github.com/Soneso/stellar-php-sdk/issues/241) and
-  [#243](https://github.com/Soneso/stellar-php-sdk/issues/243); kmp-stellar-sdk
-  [#169](https://github.com/Soneso/kmp-stellar-sdk/issues/169),
-  [#170](https://github.com/Soneso/kmp-stellar-sdk/issues/170),
-  [#171](https://github.com/Soneso/kmp-stellar-sdk/issues/171) and
-  [#172](https://github.com/Soneso/kmp-stellar-sdk/issues/172).
+- 2 issues are closed because the maintainers keep the current behavior:
+  [wallet-backend#813](https://github.com/stellar/wallet-backend/issues/813) (a clawback stays a
+  `burn` state change, because the API schema is in production) and
+  [wallet-backend#819](https://github.com/stellar/wallet-backend/issues/819) (a created account
+  gets a signer row for its master key by design).
 - [rs-stellar-xdr#629](https://github.com/stellar/rs-stellar-xdr/issues/629) is closed as a
   duplicate, and the crate's main branch refuses a bool word other than 0 or 1 since
   2026-11-19 (section 19.4).
+- The dotnet-stellar-sdk maintainers acknowledged
+  [#274](https://github.com/Beans-BV/dotnet-stellar-sdk/issues/274) to
+  [#278](https://github.com/Beans-BV/dotnet-stellar-sdk/issues/278) and will investigate them.
+  [stellar-core#5509](https://github.com/stellar/stellar-core/issues/5509) is under discussion.
+  wallet-backend labeled [#815](https://github.com/stellar/wallet-backend/issues/815),
+  [#816](https://github.com/stellar/wallet-backend/issues/816) and
+  [#818](https://github.com/stellar/wallet-backend/issues/818) as duplicates; they stay open.
+  The other 12 issues have no response yet.
 
-The six fixes are merged after the newest release of each SDK (stellar-php-sdk 1.18.0,
-stellar_flutter_sdk 3.12.0, kmp-stellar-sdk 1.18.0). `upstream-drift.yml` runs the corpus on
-the next release of each SDK and lists the findings whose entries then pass (section 18.2).
+All 18 Soneso fixes are in a release: stellar-php-sdk 1.19.0, stellar_flutter_sdk 3.13.0 and
+kmp-stellar-sdk 1.19.0. `upstream-drift.yml` runs the corpus on each new release and lists the
+findings whose entries then pass (section 18.2).
 
 ## 14. CI and automation
 
