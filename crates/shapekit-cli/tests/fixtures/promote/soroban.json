@@ -1,15 +1,15 @@
 {
   "check_summary": {
-    "soroban@29.0.1": {
+    "soroban@30.0.0": {
       "unsupported": 16
     }
   },
-  "corpus_version": "0.1.0",
+  "corpus_version": "0.2.0",
   "decode_depth": 1000,
   "entries": [
     {
       "cells": {
-        "soroban@29.0.1": {
+        "soroban@30.0.0": {
           "checks": [
             {
               "actual": "unsupported",
@@ -167,11 +167,16 @@
       "kind": "strkey"
     }
   ],
+  "entry_summary": {
+    "soroban@30.0.0": {
+      "unsupported": 1
+    }
+  },
   "generator_stellar_xdr": "30.0.0",
   "known_failure_problems": [],
   "ledger_decode_depth": 1012,
   "op_summary": {
-    "soroban@29.0.1": {
+    "soroban@30.0.0": {
       "strkey_decode": {
         "unsupported": 16
       }
@@ -179,18 +184,18 @@
   },
   "schema_version": 1,
   "summary": {
-    "soroban@29.0.1": {
+    "soroban@30.0.0": {
       "unsupported": 1
     }
   },
   "testees": [
     {
       "components": {
-        "soroban-env-host": "29.0.1",
-        "stellar-xdr": "28.0.0"
+        "soroban-env-host": "30.0.1",
+        "stellar-xdr": "30.0.0"
       },
       "decode_limits": "ignored",
-      "key": "soroban@29.0.1",
+      "key": "soroban@30.0.0",
       "ops": [
         "decode_encode",
         "strkey_decode",
@@ -198,11 +203,12 @@
         "map_sort",
         "map_validate",
         "to_native",
+        "address_from_scval",
         "contract_id"
       ],
       "package": "soroban-sdk",
       "sdk": "soroban",
-      "version": "29.0.1"
+      "version": "30.0.0"
     }
   ]
 }

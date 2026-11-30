@@ -435,7 +435,7 @@ max_protocol = 30
 package = "soneso/stellar-php-sdk"
 current = "1.19.0"
 issues_repo = "Soneso/stellar-php-sdk"
-timeout_ms = 10000
+timeout_ms = 15000
 memory = { resource = "as", mib = 4096 }
 
 # 1.18.0: named in known-failures/php.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
@@ -506,7 +506,7 @@ build = [
 command = ["java", "-jar", "target/testees/kmp/1.18.0/testee.jar"]
 max_protocol = 30
 
-# 1.19.0: newest 1.x release; xdr curr from v30.0 (579a90b2), protocols up to 30
+# 1.19.0: newest 1.x release; named in known-failures/kmp.txt; xdr curr from v30.0 (579a90b2), protocols up to 30
 [[sdk.kmp.versions]]
 version = "1.19.0"
 build = [

@@ -607,8 +607,20 @@ jobs:
           scripts/with-java.sh mvn -B -q -f "testees/kmp/versions/$v/pom.xml" test
           python3 -I -m unittest discover -s testees/kmp/tests
       - name: type table
+        # the generator reads every version's jar, so the versions the run above did not
+        # build are built first, with the build steps of conformance/versions.toml
         run: |
           set -euo pipefail
+          python3 -I - kmp <<'PY'
+          import os, subprocess, sys, tomllib
+          sdk = tomllib.load(open("conformance/versions.toml", "rb"))["sdk"][sys.argv[1]]
+          for v in sdk["versions"]:
+              if v["version"] == sdk["current"]:
+                  continue
+              for step in v.get("build", []):
+                  env = dict(os.environ, **step.get("env", {}))
+                  subprocess.run(step["argv"], cwd=step.get("dir", "."), env=env, check=True)
+          PY
           cd testees/kmp
           python3 -I gentypes.py
           git diff --exit-code -- src/main/kotlin/org/shapekit/testee/TypesGen.kt
